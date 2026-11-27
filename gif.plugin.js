@@ -1,7 +1,7 @@
 /**
  * @name ImageToGif
- * @author Assistant
- * @description Quickly converts images into GIF files right inside Discord before sending or via context menu.
+ * @author elderlycat2
+ * @description Quickly converts images into GIF files right inside Discord.
  * @version 1.5.2
  */
 
@@ -15,7 +15,7 @@ class ImageToGif {
         this.injectStyles();
         this.scanAll();
         this.interval = setInterval(() => this.scanAll(), 1500);
-        BdApi.UI.showToast("ImageToGif 1.5.2 запущен!", { type: "success" });
+        BdApi.UI.showToast("ImageToGif 1.5.2 started!", { type: "success" });
     }
 
     stop() {
@@ -98,7 +98,7 @@ class ImageToGif {
         if (cleanPath.endsWith(".gif")) return true;
         if (lowerSrc.includes("format=gif")) return true;
 
-        // Проверяем бейдж "GIF" внутри контейнера (актуально для Tenor/Giphy/медиа-превью)
+        // Check for "GIF" badge inside the container (applicable for Tenor/Giphy/media previews)
         if (container) {
             const text = (container.innerText || "").toUpperCase();
             if (text.includes("GIF")) return true;
@@ -136,7 +136,7 @@ class ImageToGif {
             const btn = document.createElement("button");
             btn.type = "button";
             btn.className = "img-to-gif-btn";
-            btn.textContent = "В GIF";
+            btn.textContent = "To GIF";
 
             btn.addEventListener("click", async (e) => {
                 e.preventDefault();
@@ -157,7 +157,7 @@ class ImageToGif {
 
     async convertAndUpload(imageUrl, btn) {
         const originalText = btn.textContent;
-        btn.textContent = "Ждите...";
+        btn.textContent = "Wait...";
         btn.classList.add("loading");
 
         try {
@@ -186,10 +186,10 @@ class ImageToGif {
             const file = new File([gifBlob], "hq_" + Date.now() + ".gif", { type: "image/gif" });
 
             this.attachFileToDiscord(file);
-            BdApi.UI.showToast("Качественный GIF прикреплён!", { type: "success" });
+            BdApi.UI.showToast("High-quality GIF attached!", { type: "success" });
         } catch (err) {
-            console.error("[ImageToGif] Ошибка:", err);
-            BdApi.UI.showToast("Ошибка: " + err.message, { type: "error" });
+            console.error("[ImageToGif] Error:", err);
+            BdApi.UI.showToast("Error: " + err.message, { type: "error" });
         } finally {
             btn.textContent = originalText;
             btn.classList.remove("loading");
@@ -206,7 +206,7 @@ class ImageToGif {
             }
         }
         if (!fileInput) {
-            BdApi.UI.showToast("Откройте текстовый канал для отправки.", { type: "warning" });
+            BdApi.UI.showToast("Open a text channel to send.", { type: "warning" });
             return;
         }
         const dataTransfer = new DataTransfer();
@@ -269,9 +269,9 @@ class ImageToGif {
         }
 
         const palette = new Uint8Array(256 * 3);
-const paletteList = [];
-for (let i = 0; i < 256; i++) {
-const b = buckets.at(i);
+        const paletteList = [];
+        for (let i = 0; i < 256; i++) {
+            const b = buckets.at(i);
 if (b && b.length > 0) {
 let r = 0, g = 0, bl = 0;
 for (let j = 0; j < b.length; j++) {
